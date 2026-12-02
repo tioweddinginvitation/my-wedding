@@ -1144,8 +1144,8 @@ header, nav, .navbar {
 
 /* Membuat Foto ke-1 dan Foto ke-6 tampil lebar penuh (Highlight) di HP */
 /* Dengan 2 foto lebar + 8 foto 2-kolom = 6 baris penuh tanpa sisa ganjil! */
-#gallery .gallery img:nth-child(3),
-#gallery .gallery img:nth-child(8) {
+#gallery .gallery img:nth-child(5),
+#gallery .gallery img:nth-child(10) {
   grid-column: span 2 !important;
   aspect-ratio: 16 / 10 !important;
 }
@@ -1169,8 +1169,8 @@ header, nav, .navbar {
     gap: 14px !important;
   }
 
-  #gallery .gallery img:nth-child(3),
-  #gallery .gallery img:nth-child(8) {
+  #gallery .gallery img:nth-child(5),
+  #gallery .gallery img:nth-child(10) {
     grid-column: span 1 !important;
     aspect-ratio: 3 / 4 !important;
   }
