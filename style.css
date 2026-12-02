@@ -1145,7 +1145,7 @@ header, nav, .navbar {
 /* Membuat Foto ke-1 dan Foto ke-6 tampil lebar penuh (Highlight) di HP */
 /* Dengan 2 foto lebar + 8 foto 2-kolom = 6 baris penuh tanpa sisa ganjil! */
 #gallery .gallery img:nth-child(3),
-#gallery .gallery img:nth-child(9) {
+#gallery .gallery img:nth-child(8) {
   grid-column: span 2 !important;
   aspect-ratio: 16 / 10 !important;
 }
