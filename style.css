@@ -1169,8 +1169,8 @@ header, nav, .navbar {
     gap: 14px !important;
   }
 
-  #gallery .gallery img:nth-child(1),
-  #gallery .gallery img:nth-child(6) {
+  #gallery .gallery img:nth-child(3),
+  #gallery .gallery img:nth-child(8) {
     grid-column: span 1 !important;
     aspect-ratio: 3 / 4 !important;
   }
