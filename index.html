@@ -299,6 +299,20 @@
 
     galleryPhotos.forEach(photo => observer.observe(photo));
   });
+    <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    // Mengambil nama dari URL (?to=Budi+Santoso atau ?nama=Budi+Santoso)
+    const namaTamu = urlParams.get('to') || urlParams.get('nama');
+
+    if (namaTamu) {
+      // Langsung menargetkan input name="Nama" sesuai kode baris 147
+      const inputNama = document.querySelector('#rsvpForm input[name="Nama"]');
+      if (inputNama) {
+        inputNama.value = namaTamu;
+      }
+    }
+  });
 </script>
 </body>
 </html>
