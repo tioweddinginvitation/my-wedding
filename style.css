@@ -1437,3 +1437,30 @@ header, nav, .navbar {
   min-height: 140px; /* Sesuaikan dengan tinggi penuh teks saat selesai diketik di layar HP */
   display: block;
 }
+/* Posisi Tupai Bertengger di Atas Kotak Quote */
+.squirrel-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -14px; /* Membuat kaki tupai menempel pas di garis atas kotak coklat */
+  position: relative;
+  z-index: 5;
+  pointer-events: none; /* Agar tidak menghalangi sentuhan layar saat scroll */
+}
+
+.squirrel-anim {
+  width: 75px; /* Sesuaikan ukuran tupai jika terlalu besar/kecil */
+  height: auto;
+  transform-origin: bottom center; /* Titik tumpu gerakan di bagian kaki */
+  will-change: transform;
+  animation: tupaiGoyang 3.5s ease-in-out infinite;
+}
+
+/* Animasi Gerak Lembut (Ringan di GPU) */
+@keyframes tupaiGoyang {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
