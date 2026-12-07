@@ -1433,3 +1433,7 @@ header, nav, .navbar {
 .reveal-text.delay-4 {
   transition-delay: 3.7s;
 }
+.typewriter-text {
+  min-height: 140px; /* Sesuaikan dengan tinggi penuh teks saat selesai diketik di layar HP */
+  display: block;
+}
