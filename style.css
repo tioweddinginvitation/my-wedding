@@ -1464,3 +1464,11 @@ header, nav, .navbar {
     transform: rotate(4deg) translateY(-2px);
   }
 }
+.squirrel-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -6px; /* Jarak dikurangi agar tidak menutupi huruf "OUR MOMENT" */
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
