@@ -1472,3 +1472,9 @@ header, nav, .navbar {
   z-index: 5;
   pointer-events: none;
 }
+/* Hapus min-height dari .typewriter-text umum, pindahkan ke sini: */
+.quote-section .typewriter-text {
+  min-height: 140px;
+  display: block;
+}
+
