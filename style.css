@@ -1507,3 +1507,53 @@ header, nav, .navbar {
   font-size: 13px !important;
   line-height: 1.5 !important;
 }
+/* Penyesuaian tampilan Counting Down To Our Day */
+.countdown-section {
+  padding: 40px 20px !important;
+  text-align: center;
+}
+
+.countdown-section h2,
+.countdown-title {
+  font-size: 24px !important;
+  margin-bottom: 16px !important;
+  line-height: 1.3 !important;
+}
+
+.countdown-grid,
+.countdown-container,
+.timer {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 auto 20px !important;
+  flex-wrap: nowrap !important;
+}
+
+.countdown-item,
+.time-box {
+  flex: 1;
+  max-width: 75px;
+  padding: 12px 6px !important;
+  border-radius: 10px;
+}
+
+.countdown-item span,
+.time-box span,
+.countdown-number {
+  display: block;
+  font-size: 22px !important;
+  font-weight: 700;
+  line-height: 1.2 !important;
+  margin-bottom: 4px !important;
+}
+
+.countdown-item p,
+.time-box p,
+.countdown-label {
+  font-size: 11px !important;
+  letter-spacing: 0.5px;
+  margin: 0 !important;
+  text-transform: uppercase;
+}
