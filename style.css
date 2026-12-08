@@ -1557,3 +1557,12 @@ header, nav, .navbar {
   margin: 0 !important;
   text-transform: uppercase;
 }
+/* Mengubah salam pembuka menjadi font serif profesional */
+.eyebrow {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2.5px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
