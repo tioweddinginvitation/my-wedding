@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Link Undangan - Gia & Tio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbf8f4;
+      --ivory: #f4eee8;
+      --gold: #b89460;
+      --gold-dark: #8c6d43;
+      --ink: #39312e;
+      --muted: #776d67;
+      --line: #e4d8cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header p {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0;
+      color: #51443d;
+    }
+    .card {
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(80, 60, 45, 0.05);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #4a3f32;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9c8b8;
+      border-radius: 10px;
+      font: 14px 'DM Sans', sans-serif;
+      background: #fff;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 96, 0.16);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a98964, #80654c);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .result-item {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .result-header strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: #39312e;
+    }
+    .link-preview {
+      font-size: 12px;
+      color: var(--gold-dark);
+      word-break: break-all;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-sm {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      text-decoration: none;
+    }
+    .btn-wa {
+      background: #25D366;
+      border-color: #25D366;
+      color: #fff;
+    }
+    .btn-copy {
+      background: #fff;
+      color: #665449;
+    }
+    .btn-copy-link {
+      background: #665449;
+      border-color: #665449;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p>The Wedding of Gia &amp; Tio</p>
+      <h1>Generator Link Tamu Undangan</h1>
+    </header>
+
+    <div class="card">
+      <label for="baseUrl">1. Link Utama Undangan Anda</label>
+      <input type="text" id="baseUrl" value="https://github.io">
+
+      <label for="guestNames">2. Daftar Nama Tamu (Satu nama per baris)</label>
+      <div class="hint">Contoh: Budi Santoso &amp; Partner (tekan Enter untuk menambah nama berikutnya)</div>
+      <textarea id="guestNames" rows="5" placeholder="Bapak Ahmad Fauzi &amp; Keluarga&#10;Siti Nurhaliza&#10;Rizky Pratama &amp; Partner"></textarea>
+
+      <label for="messageTemplate">3. Template Pesan WhatsApp</label>
+      <div class="hint">Gunakan <strong>[NAMA]</strong> untuk nama tamu dan <strong>[LINK]</strong> untuk tautan otomatis.</div>
+      <textarea id="messageTemplate" rows="9">Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *[NAMA]*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Anda untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+*Gia Anggia Aprilia & Tio Dhorus*
+Minggu, 17 Januari 2027
+
+Informasi lengkap mengenai waktu, lokasi acara, serta konfirmasi kehadiran dapat diakses melalui tautan berikut:
+[LINK]
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh.
+Kami yang berbahagia,
+*Gia & Tio*</textarea>
+
+      <button class="btn-primary" type="button" onclick="generateLinks()">BUAT DAFTAR LINK UNDANGAN</button>
+    </div>
+
+    <div id="resultsContainer"></div>
+  </div>
+
+  <script>
+    function generateLinks() {
+      const baseUrl = document.getElementById("baseUrl").value.trim().replace(/\/?$/, "/");
+      const rawNames = document.getElementById("guestNames").value.split("\n");
+      const template = document.getElementById("messageTemplate").value;
+      const container = document.getElementById("resultsContainer");
+
+      const names = rawNames.map(n => n.trim()).filter(n => n !== "");
+      if (names.length === 0) {
+        alert("Silakan masukkan minimal satu nama tamu terlebih dahulu.");
+        return;
+      }
+
+      container.innerHTML = "";
+
+      names.forEach((name, index) => {
+        const encodedName = encodeURIComponent(name);
+        const personalLink = `${baseUrl}?to=${encodedName}`;
+        const finalMessage = template
+          .replace(/\[NAMA\]/g, name)
+          .replace(/\[LINK\]/g, personalLink);
+
+        const waUrl = `https://whatsapp.com{encodeURIComponent(finalMessage)}`;
+
+        const item = document.createElement("div");
+        item.className = "result-item";
+        item.innerHTML = `
+          <div class="result-header">
+            <strong>${index + 1}. ${escapeHtml(name)}</strong>
+          </div>
+          <div class="link-preview">${escapeHtml(personalLink)}</div>
+          <div class="actions">
+            <a class="btn-sm btn-wa" href="${waUrl}" target="_blank" rel="noopener">Kirim WhatsApp ↗</a>
+            <button class="btn-sm btn-copy" type="button" onclick="copyText(this, ${JSON.stringify(finalMessage)})">Salin Pesan + Link</button>
+            <button class="btn-sm btn-copy-link" type="button" onclick="copyText(this, ${JSON.stringify(personalLink)})">Salin Link Saja</button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Tersalin ✓";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+  </script>
+</body>
+</html>
