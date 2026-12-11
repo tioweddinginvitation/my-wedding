@@ -414,3 +414,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// Menampilkan nama tamu dari parameter URL (?to=Nama+Tamu)
+const urlParams = new URLSearchParams(window.location.search);
+const tamu = urlParams.get("to");
+if (tamu && document.getElementById("guestName")) {
+  document.getElementById("guestName").textContent = tamu;
+}
+
+// Fungsi tombol salin rekening & alamat
+function salinTeks(teks, btn) {
+  navigator.clipboard.writeText(teks).then(() => {
+    const asli = btn.textContent;
+    btn.textContent = "BERHASIL DISALIN ✓";
+    setTimeout(() => (btn.textContent = asli), 2000);
+  });
+}
