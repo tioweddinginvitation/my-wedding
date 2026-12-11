@@ -1566,3 +1566,86 @@ header, nav, .navbar {
   line-height: 1.5 !important;
   margin-bottom: 14px !important;
 }
+/* Merapatkan jarak keseluruhan antar elemen di section Intro & Countdown */
+#story.section.intro,
+.section.countdown {
+  min-height: auto !important; /* Menghilangkan paksaan tinggi 1 layar penuh */
+  padding: 56px 20px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px; /* Mengatur jarak seragam antar teks */
+}
+
+/* Merapikan jarak teks pembuka */
+#story .ring-mark {
+  margin-bottom: 4px;
+}
+
+#story .eyebrow,
+.countdown .eyebrow {
+  margin: 0 0 4px 0;
+  line-height: 1.5;
+}
+
+#story h2,
+.countdown h2 {
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+}
+
+#story .body-copy,
+.countdown .subcopy {
+  margin: 0 auto 20px auto;
+  max-width: 92%;
+  line-height: 1.6;
+}
+
+/* Merapatkan blok nama mempelai agar tidak terpotong di layar HP */
+#story .couple-names {
+  margin-top: 8px;
+  gap: 18px;
+}
+
+#story .couple-names article {
+  margin: 0;
+}
+
+#story .couple-names .initial {
+  margin-bottom: 10px;
+}
+
+#story .couple-names h3 {
+  margin: 4px 0 6px 0;
+}
+
+#story .couple-names p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+#story .ampersand {
+  margin: 6px 0;
+}
+
+/* Mengatur posisi bunga samping agar tidak mengganggu area baca */
+#story .opening-flower.flower-left {
+  top: 24px;
+  left: -12px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+#story .opening-flower.flower-right {
+  top: 24px;
+  right: -12px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Merapatkan jarak kotak timer countdown */
+.countdown .timer {
+  margin-top: 8px !important;
+  gap: 10px;
+}
