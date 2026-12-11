@@ -221,7 +221,7 @@ Kami yang berbahagia,
           .replace(/\[NAMA\]/g, name)
           .replace(/\[LINK\]/g, personalLink);
 
-        const waUrl = `https://whatsapp.com{encodeURIComponent(finalMessage)}`;
+        const waUrl = "https://wa.me" + encodeURIComponent(finalMessage);
 
         const item = document.createElement("div");
         item.className = "result-item";
