@@ -617,8 +617,13 @@ animation: tupaiGoyang 3.5s ease-in-out infinite;
 8. GALERI BAHAGIA (#gallery)
 ========================================= */
 .gallery-section {
-background: #f2eae3;
+/* Ganti ekstensi (.jpg/.png/.webp) sesuai file asli Anda */
+  background-image: linear-gradient(rgba(244, 237, 230, 0.85), rgba(244, 237, 230, 0.85)), url('opening2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
 .gallery {
 display: grid;
 grid-template-columns: repeat(2, 1fr);
