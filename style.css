@@ -618,7 +618,7 @@ animation: tupaiGoyang 3.5s ease-in-out infinite;
 ========================================= */
 .gallery-section {
 /* Ganti ekstensi (.jpg/.png/.webp) sesuai file asli Anda */
-  background-image: linear-gradient(rgba(244, 237, 230, 0.85), rgba(244, 237, 230, 0.85)), url('opening2.webp');
+  background-image: linear-gradient(rgba(244, 237, 230, 0.85), rgba(244, 237, 230, 0.85)), url('images/opening2.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
