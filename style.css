@@ -678,6 +678,10 @@ box-shadow: 0 12px 24px rgba(197, 160, 101, 0.25);
 font: italic 12.5px var(--serif);
 color: var(--muted);
 }
+.gallery-item {
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out !important;
+  will-change: opacity, transform;
+}
 .vendor-credit {
 padding: 36px 20px;
 text-align: center;
