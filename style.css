@@ -263,7 +263,7 @@ nav {
   bottom: 100%; /* Kaki tepat di atas baris teks */
   left: 50%;
   transform: translateX(-50%) translateY(4px); /* Rata tengah & menapak pas */
-  width: 72px; /* Ukuran sepasang merpati */
+  width: 70px; /* Ukuran sepasang merpati */
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
