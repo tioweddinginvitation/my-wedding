@@ -255,7 +255,7 @@ nav {
 .celebration-wrapper {
   position: relative;
   display: inline-block;
-  margin-top: 3px; /* Ruang atas agar merpati tidak menabrak navbar */
+  margin-top: 3.5px; /* Ruang atas agar merpati tidak menabrak navbar */
 }
 
 .dove-exact {
