@@ -166,15 +166,17 @@
 
     <div class="card">
       <label for="baseUrl">1. Link Utama Undangan Anda</label>
-      <input type="text" id="baseUrl" value="https://tioweddinginvitation.github.io/my-wedding/">
+      <input type="text" id="baseUrl" value="https://tioweddinginvitation.github.io/my-wedding/" oninput="generateLinks(true)">
 
-      <label for="guestNames">2. Daftar Nama Tamu (Satu nama per baris)</label>
+      <label for="guestNames">2. Daftar Nama Tamu (Otomatis Muncul Saat Diketik)</label>
       <div class="hint">Contoh: Budi Santoso &amp; Partner (tekan Enter untuk menambah nama berikutnya)</div>
-      <textarea id="guestNames" rows="5" placeholder="Bapak Ahmad Fauzi &amp; Keluarga&#10;Siti Nurhaliza&#10;Rizky Pratama &amp; Partner"></textarea>
+      <textarea id="guestNames" rows="5" oninput="generateLinks(true)" placeholder="Bapak Ahmad Fauzi &amp; Keluarga
+Siti Nurhaliza
+Rizky Pratama &amp; Partner"></textarea>
 
       <label for="messageTemplate">3. Template Pesan WhatsApp</label>
-      <div class="hint">Gunakan <strong>[NAMA]</strong> untuk nama tamu dan <strong>[LINK]</strong> untuk tautan otomatis.</div>
-      <textarea id="messageTemplate" rows="9">Assalamu'alaikum Warahmatullahi Wabarakatuh.
+      <div class="hint">Biarkan kode <strong>[NAMA]</strong> dan <strong>[LINK]</strong> agar terisi otomatis sesuai tamu.</div>
+      <textarea id="messageTemplate" rows="9" oninput="generateLinks(true)">Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Kepada Yth.
 Bapak/Ibu/Saudara/i *[NAMA]*
@@ -185,34 +187,36 @@ Tanpa mengurangi rasa hormat, lewat pesan digital ini kami bermaksud mengundang 
 Minggu, 17 Januari 2027
 
 Informasi lengkap mengenai waktu, lokasi acara, serta konfirmasi kehadiran dapat diakses melalui tautan berikut:
-        
-https://tioweddinginvitation.github.io/my-wedding/
+
+[LINK]
 
 Ungkapan terima kasih yang tulus kami sampaikan atas kesediaan waktu serta doa restu yang diberikan.
 Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 Kami yang berbahagia,
 *Gia & Tio*</textarea>
 
-      <button class="btn-primary" type="button" onclick="generateLinks()">BUAT DAFTAR LINK UNDANGAN</button>
+      <button class="btn-primary" type="button" onclick="generateLinks(false)">PERBARUI DAFTAR LINK UNDANGAN</button>
     </div>
 
     <div id="resultsContainer"></div>
   </div>
 
   <script>
-    function generateLinks() {
+    function generateLinks(isAuto = false) {
       const baseUrl = document.getElementById("baseUrl").value.trim().replace(/\/?$/, "/");
       const rawNames = document.getElementById("guestNames").value.split("\n");
       const template = document.getElementById("messageTemplate").value;
       const container = document.getElementById("resultsContainer");
 
       const names = rawNames.map(n => n.trim()).filter(n => n !== "");
+      container.innerHTML = "";
+
       if (names.length === 0) {
-        alert("Silakan masukkan minimal satu nama tamu terlebih dahulu.");
+        if (!isAuto) {
+          alert("Silakan masukkan minimal satu nama tamu terlebih dahulu.");
+        }
         return;
       }
-
-      container.innerHTML = "";
 
       names.forEach((name, index) => {
         const encodedName = encodeURIComponent(name);
@@ -232,25 +236,38 @@ Kami yang berbahagia,
           <div class="link-preview">${escapeHtml(personalLink)}</div>
           <div class="actions">
             <a class="btn-sm btn-wa" href="${waUrl}" target="_blank" rel="noopener">Kirim WhatsApp ↗</a>
-            <button class="btn-sm btn-copy" type="button" onclick="copyText(this, ${JSON.stringify(finalMessage)})">Salin Pesan + Link</button>
-            <button class="btn-sm btn-copy-link" type="button" onclick="copyText(this, ${JSON.stringify(personalLink)})">Salin Link Saja</button>
+            <button class="btn-sm btn-copy" type="button" data-text="${escapeHtml(finalMessage)}" onclick="copyFromAttr(this)">Salin Pesan + Link</button>
+            <button class="btn-sm btn-copy-link" type="button" data-text="${escapeHtml(personalLink)}" onclick="copyFromAttr(this)">Salin Link Saja</button>
           </div>
         `;
         container.appendChild(item);
       });
     }
 
-    function copyText(btn, text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const original = btn.textContent;
-        btn.textContent = "Tersalin ✓";
-        setTimeout(() => { btn.textContent = original; }, 2000);
-      });
+    function copyFromAttr(btn) {
+      const text = btn.getAttribute("data-text");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showCopied(btn));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showCopied(btn);
+      }
+    }
+
+    function showCopied(btn) {
+      const original = btn.textContent;
+      btn.textContent = "Tersalin ✓";
+      setTimeout(() => { btn.textContent = original; }, 2000);
     }
 
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
       })[m]);
     }
   </script>
