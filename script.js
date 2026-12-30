@@ -46,7 +46,8 @@ function loadWishes() {
 
     const script = document.createElement("script");
 
-    script.src = RSVP_ENDPOINT + "?callback=" + callbackName;
+    script.src = RSVP_ENDPOINT + "?callback=" + callbackName + "&t=" + Date.now();
+
 
     script.onerror = function() {
         container.innerHTML =
