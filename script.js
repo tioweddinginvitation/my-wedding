@@ -418,9 +418,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // Menampilkan nama tamu dari parameter URL (?to=Nama+Tamu)
 const urlParams = new URLSearchParams(window.location.search);
 const tamu = urlParams.get("to");
-if (tamu && document.getElementById("guestName")) {
-  document.getElementById("guestName").textContent = tamu;
+if (tamu) {
+  if (document.getElementById("guestName")) {
+    document.getElementById("guestName").textContent = tamu;
+  }
+  const kolomNama = document.querySelector('input[placeholder="Masukkan nama Anda"]');
+  if (kolomNama) {
+    kolomNama.value = tamu;
+  }
 }
+
 
 // Fungsi tombol salin rekening & alamat
 function salinTeks(teks, btn) {
